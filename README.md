@@ -69,6 +69,8 @@ python dataProcessing/dicom_to_png16_2048_background-cleaned.py \
 
 Use `--profile paper-hologic` for the Hologic preparation: 16-bit DICOM rendering followed by Lanczos resizing. To reproduce the paper’s Siemens preparation, use `--profile paper-siemens`: its original 8-bit rendering is expanded to the uint16 range before NumPy bilinear resizing. Both profiles produce 16-bit PNGs and use the original fixed seed of 42 for background cleaning. Image filenames do not affect the generated pixels.
 
+Before scoring images from your own site, read the [preprocessing reference](docs/preprocessing_reference.md). It lists the header properties of the images the model was developed on, explains how the conversion scales pixel values, and gives reference intensity statistics. `python scripts/check_prepared_images.py /data/processed_png` computes the same statistics on your converted images.
+
 ### Run inference
 
 Supply one row per image with `ClientID`, `path`, `ViewPosition` (`CC` or `MLO`) and `ImageLaterality` (`L` or `R`). Paths are relative to the prepared PNG root, with or without `.png`. Include `EpisodeID` when a woman has more than one examination. Each examination must contain all four views; the loader validates and orders them as **left CC, right CC, left MLO, right MLO**. Missing or duplicate views cause an error instead of silently excluding examinations.
